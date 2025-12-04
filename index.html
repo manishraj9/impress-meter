@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How Much Did I Impress You since today? 💖</title>
+
+<!-- Romantic handwritten fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        width: 100vw;
+        background: radial-gradient(circle at top, #ffd6e8, #ff8fab);
+        font-family: "Dancing Script", cursive;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Floating hearts */
+    .heart-float {
+        position: absolute;
+        font-size: 32px;
+        opacity: 0.28;
+        animation: floatUp 10s linear infinite;
+    }
+    .heart-float:nth-child(1){left:12%; animation-duration:11s;}
+    .heart-float:nth-child(2){left:30%; animation-duration:13s;}
+    .heart-float:nth-child(3){left:50%; animation-duration:9s;}
+    .heart-float:nth-child(4){left:70%; animation-duration:14s;}
+    .heart-float:nth-child(5){left:88%; animation-duration:10s;}
+
+    @keyframes floatUp {
+        0% { transform: translateY(80vh); opacity: 0; }
+        30% { opacity: 0.45; }
+        100% { transform: translateY(-20vh); opacity: 0; }
+    }
+
+    .card {
+        background: rgba(255,255,255,0.20);
+        padding: 50px 40px 40px;
+        border-radius: 30px;
+        backdrop-filter: blur(15px);
+        text-align: center;
+        width: 92%;
+        max-width: 520px;
+        border: 1px solid rgba(255,255,255,0.35);
+        box-shadow: 0 18px 40px rgba(255,105,135,0.35);
+        animation: fadeIn 1s ease;
+        z-index: 2;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform: translateY(40px);}
+        to {opacity:1; transform: translateY(0);}
+    }
+
+    h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 50px;
+        font-weight: 400;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 22px;
+        opacity: 0.95;
+        margin-bottom: 25px;
+    }
+
+    .field-label {
+        text-align: left;
+        font-size: 20px;
+        margin-bottom: 6px;
+    }
+
+    input, textarea {
+        width: 100%;
+        border-radius: 18px;
+        border: none;
+        padding: 15px 16px;
+        font-size: 20px;
+        margin-bottom: 20px;
+        outline: none;
+        color: #333;
+        font-family: "Dancing Script", cursive;
+        background: white;
+    }
+
+    input { text-align: center; }
+    textarea { resize: none; min-height: 120px; }
+
+    button {
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 18px;
+        border: none;
+        font-size: 24px;
+        font-family: "Dancing Script", cursive;
+        font-weight: 700;
+        background: linear-gradient(135deg,#ff3366,#ff6b9d);
+        color: white;
+        cursor: pointer;
+        transition: 0.25s ease;
+        box-shadow: 0 10px 25px rgba(255,51,102,0.5);
+    }
+    button:hover { transform: scale(1.05); }
+
+    .big-heart { font-size: 60px; margin-top: 22px; animation: beat 1.6s infinite; }
+    @keyframes beat {50%{transform: scale(1.25);} }
+
+    #msg {
+        margin-top: 20px;
+        font-size: 24px;
+        min-height: 26px;
+        opacity: 0;
+        transition: 0.6s;
+    }
+    #msg.show { opacity: 1; }
+
+    .signature {
+        margin-top: 28px;
+        font-size: 28px;
+        opacity: 0.95;
+        font-family: "Great Vibes", cursive;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- floating hearts -->
+<div class="heart-float">💗</div><div class="heart-float">💖</div><div class="heart-float">💘</div><div class="heart-float">💕</div><div class="heart-float">💓</div>
+
+<div class="card">
+    <h1>How much did I impress you today? 💗</h1>
+    <p class="subtitle">Be honest… your words are safe with me 💌</p>
+
+    <div>
+        <div class="field-label">Your rating (0–100%)</div>
+        <input type="number" id="percent" placeholder="" min="0" max="100">
+    </div>
+
+    <div>
+        <div class="field-label">A secret message only for me</div>
+        <textarea id="secretMessage" placeholder="Write anything it's secret, I never know its you who write ,until you tell me(its anonymous)❤️"></textarea>
+    </div>
+
+    <button onclick="sendValue()">Send to my heart 💘</button>
+
+    <div class="big-heart">💖</div>
+    <div id="msg"></div>
+
+    <div class="signature">With love,<br>Manish</div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2023/03/20/audio_3e55b1e4de.mp3?filename=romantic-piano-14563.mp3"></audio>
+
+<script>
+
+// GOOGLE SHEET API
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxaWdJ2WzJBTQHlo70VA6XdM4XRPBa2eDk31xXJetmOI5Thm51ol3k7lSxRdOs38v1x/exec";
+
+function sendValue() {
+    const percent = Number(document.getElementById("percent").value);
+    const secretText = document.getElementById("secretMessage").value;
+    const msg = document.getElementById("msg");
+
+    if (percent === "" || percent < 0 || percent > 100) {
+        msg.innerHTML = "Please enter a valid rating (0–100) 🥺";
+        msg.classList.add("show");
+        return;
+    }
+
+    msg.innerHTML = "Sending to my heart… 💞";
+    msg.classList.add("show");
+
+    fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ name: "ANUSHKA", percent: percent, message: secretText })
+    })
+    .then(() => {
+
+        if (percent == 100) {
+            playMusic();
+            confetti();
+            openSecretLetter();
+            msg.innerHTML = `OMG 100%! 😭💖 You made my day, Anushka 💘`;
+        } else if (percent > 90) {
+            playMusic();
+            specialPopup();
+            msg.innerHTML = `Aww so sweet, Anushka 😘💖<br>Your ${percent}% reached my heart, and your message was saved secretly💌`;
+        } else {
+            msg.innerHTML = `Thank you… your ${percent}% reached my heart, and your message was saved secretly 💘`;
+        }
+
+        document.getElementById("percent").value = "";
+        document.getElementById("secretMessage").value = "";
+        confetti();
+    })
+    .catch(() => {
+        msg.innerHTML = "Oops… something went wrong 😔 Try again, my love ❤️";
+    });
+}
+
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.6;
+    music.play().catch(()=>{});
+}
+
+// Popup > 90%
+function specialPopup() {
+    const popup = document.createElement("div");
+    popup.innerHTML = "Aww so sweet, Anushka 😘💖";
+    popup.style.position = "fixed";
+    popup.style.top = "50%";
+    popup.style.left = "50%";
+    popup.style.transform = "translate(-50%, -50%) scale(0.1)";
+    popup.style.padding = "28px 38px";
+    popup.style.background = "rgba(255,255,255,0.85)";
+    popup.style.color = "#ff3366";
+    popup.style.borderRadius = "22px";
+    popup.style.fontSize = "36px";
+    popup.style.fontFamily = "Great Vibes, cursive";
+    popup.style.boxShadow = "0 12px 38px rgba(255, 0, 90, 0.42)";
+    popup.style.zIndex = "2000";
+    popup.style.opacity = "0";
+    popup.style.transition = "0.4s ease";
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => { popup.style.opacity = "1"; popup.style.transform = "translate(-50%,-50%) scale(1)"; }, 50);
+    setTimeout(() => { popup.style.opacity = "0"; popup.style.transform = "scale(0.1)"; }, 2500);
+    setTimeout(() => popup.remove(), 3300);
+}
+
+// Secret letter unlock modal for 100%
+function openSecretLetter() {
+    const modal = document.createElement("div");
+    modal.style.position = "fixed";
+    modal.style.top = "0";
+    modal.style.left = "0";
+    modal.style.width = "100vw";
+    modal.style.height = "100vh";
+    modal.style.background = "rgba(0,0,0,0.55)";
+    modal.style.backdropFilter = "blur(6px)";
+    modal.style.display = "flex";
+    modal.style.justifyContent = "center";
+    modal.style.alignItems = "center";
+    modal.style.zIndex = "3000";
+
+    const letter = document.createElement("div");
+    letter.style.background = "white";
+    letter.style.padding = "40px 50px";
+    letter.style.borderRadius = "22px";
+    letter.style.maxWidth = "520px";
+    letter.style.textAlign = "center";
+    letter.style.fontFamily = "'Dancing Script', cursive";
+    letter.style.fontSize = "28px";
+    letter.style.color = "#ff3366";
+    letter.style.animation = "zoomIn 0.5s ease";
+
+    letter.innerHTML = `
+        💌 <b>My Secret Letter For You</b> 💌 <br><br>
+        Anushka, thank you for loving this deeply… <br>
+        it shows I have a chance to be yours .. one day , <br>
+        and I feel incredibly lucky to have you in my life. <br><br>
+        You are my peace, my joy and my favorite person. <br><br>
+        <b>I love you endlessly ❤️,oh may be i know what you write in secret message for me - Manish</b><br><br>
+        <button id="closeLetterBtn" style="margin-top:20px; padding:10px 25px; background:#ff3366; color:white; border:none; border-radius:16px; font-size:22px; font-family:'Dancing Script', cursive; cursor:pointer;">Close 💖</button>
+    `;
+
+    modal.appendChild(letter);
+    document.body.appendChild(modal);
+
+    document.getElementById("closeLetterBtn").onclick = () => modal.remove();
+}
+
+// animation style
+const popAni = document.createElement("style");
+popAni.innerHTML = `@keyframes zoomIn {from{transform:scale(0.1);opacity:0;} to{transform:scale(1);opacity:1;}}`;
+document.head.appendChild(popAni);
+
+//Confetti
+function confetti() {
+    for (let i = 0; i < 40; i++) {
+        const emoji = document.createElement("div");
+        emoji.innerHTML = Math.random() > 0.5 ? "💖" : "💘";
+        emoji.style.position = "fixed";
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.top = "-40px";
+        emoji.style.fontSize = "28px";
+        emoji.style.pointerEvents = "none";
+        emoji.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+        document.body.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+    }
+}
+
+// falling hearts animation style
+const style = document.createElement("style");
+style.innerHTML = `@keyframes fall {to{transform: translateY(110vh) rotate(350deg); opacity:0;}}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
