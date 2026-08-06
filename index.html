@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title><title>Impression Meter | Anonymous Feedback Portal</title></title>
+<!-- <title><title>Impression Meter | Anonymous Feedback Portal</title></title> -->
+<title>Impression Meter | Anonymous Feedback Portal</title>
 
 <!-- Romantic handwritten fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
@@ -141,9 +142,9 @@
 
 <div class="card">
     <h1>How much did I impress you today? </h1>
-    <p class="subtitle"><p class="subtitle">
+  <p class="subtitle">
 Your feedback is anonymous and helps improve the user experience.
-</p></p>
+</p>
 
     <div>
         <div class="field-label">Overall rating (0–100%)</div>
@@ -182,7 +183,7 @@ function sendValue() {
         return;
     }
 
-    msg.innerHTML = "Submitting your feedback...";";
+    msg.innerHTML = "Submitting your feedback...";
     msg.classList.add("show");
 
     fetch(SHEET_URL, {
@@ -204,7 +205,9 @@ function sendValue() {
             // msg.innerHTML = `Aww so sweet, 😘💖<br>Your ${percent}% reached my heart, and your message was saved secretly💌`;
             msg.innerHTML = `⭐ Thank you! Your ${percent}% rating and feedback have been submitted successfully.`;
         } else {
-            msg.innerHTML = `Thank you… your ${percent}% reached my heart, and your message was saved secretly 💘`;
+            // msg.innerHTML = `Thank you… your ${percent}% reached my heart, and your message was saved secretly 💘`;
+           msg.innerHTML =
+`✅ Thank you! Your ${percent}% rating has been submitted successfully.`;
         }
 
         document.getElementById("percent").value = "";
@@ -226,7 +229,8 @@ function playMusic() {
 // Popup > 90%
 function specialPopup() {
     const popup = document.createElement("div");
-    popup.innerHTML = "Aww so sweet, Anushka 😘💖";
+    // popup.innerHTML = "Aww so sweet, Anushka 😘💖";
+   popup.innerHTML = "🎉 Thank You for Your Feedback!";
     popup.style.position = "fixed";
     popup.style.top = "50%";
     popup.style.left = "50%";
