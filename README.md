@@ -4,7 +4,7 @@ An interactive and animated web application that allows users to submit a rating
 
 ## 🌐 Live Demo
 
-Coming Soon
+https://manishraj9.github.io/impress-meter/
 
 ---
 
