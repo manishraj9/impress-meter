@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>How Much Did I Impress You since today? 💖</title>
+<title><title>Impression Meter | Anonymous Feedback Portal</title></title>
 
 <!-- Romantic handwritten fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
@@ -140,25 +140,27 @@
 <div class="heart-float">💗</div><div class="heart-float">💖</div><div class="heart-float">💘</div><div class="heart-float">💕</div><div class="heart-float">💓</div>
 
 <div class="card">
-    <h1>How much did I impress you today? 💗</h1>
-    <p class="subtitle">Be honest… your words are safe with me 💌</p>
+    <h1>How much did I impress you today? </h1>
+    <p class="subtitle"><p class="subtitle">
+Your feedback is anonymous and helps improve the user experience.
+</p></p>
 
     <div>
-        <div class="field-label">Your rating (0–100%)</div>
+        <div class="field-label">Overall rating (0–100%)</div>
         <input type="number" id="percent" placeholder="" min="0" max="100">
     </div>
 
     <div>
-        <div class="field-label">A secret message only for me</div>
+        <div class="field-label">Additional Feedback</div>
         <textarea id="secretMessage" placeholder="Write anything it's secret, I never know its you who write ,until you tell me(its anonymous)❤️"></textarea>
     </div>
 
-    <button onclick="sendValue()">Send to my heart 💘</button>
+    <button onclick="sendValue()">Submit Feedback</button>
 
     <div class="big-heart">💖</div>
     <div id="msg"></div>
 
-    <div class="signature">With love,<br>Manish</div>
+    <div class="signature">Thank you for your feedback!<br>Manish</div>
 </div>
 
 <!-- Background Music -->
@@ -180,14 +182,14 @@ function sendValue() {
         return;
     }
 
-    msg.innerHTML = "Sending to my heart… 💞";
+    msg.innerHTML = "Submitting your feedback...";";
     msg.classList.add("show");
 
     fetch(SHEET_URL, {
         method: "POST",
         mode: "no-cors",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({ name: "ANUSHKA", percent: percent, message: secretText })
+        body: JSON.stringify({ name: "hey someone", percent: percent, message: secretText })
     })
     .then(() => {
 
@@ -195,11 +197,12 @@ function sendValue() {
             playMusic();
             confetti();
             openSecretLetter();
-            msg.innerHTML = `OMG 100%! 😭💖 You made my day, Anushka 💘`;
+            msg.innerHTML = `🎉 Thank you! Your 100% rating has been recorded successfully.`;
         } else if (percent > 90) {
             playMusic();
             specialPopup();
-            msg.innerHTML = `Aww so sweet, Anushka 😘💖<br>Your ${percent}% reached my heart, and your message was saved secretly💌`;
+            // msg.innerHTML = `Aww so sweet, 😘💖<br>Your ${percent}% reached my heart, and your message was saved secretly💌`;
+            msg.innerHTML = `⭐ Thank you! Your ${percent}% rating and feedback have been submitted successfully.`;
         } else {
             msg.innerHTML = `Thank you… your ${percent}% reached my heart, and your message was saved secretly 💘`;
         }
@@ -209,7 +212,8 @@ function sendValue() {
         confetti();
     })
     .catch(() => {
-        msg.innerHTML = "Oops… something went wrong 😔 Try again, my love ❤️";
+        // msg.innerHTML = "Oops… something went wrong 😔 Try again, my love ❤️";
+       msg.innerHTML = "Unable to submit feedback. Please try again.";
     });
 }
 
@@ -271,15 +275,31 @@ function openSecretLetter() {
     letter.style.color = "#ff3366";
     letter.style.animation = "zoomIn 0.5s ease";
 
-    letter.innerHTML = `
-        💌 <b>My Secret Letter For You</b> 💌 <br><br>
-        Anushka, thank you for loving this deeply… <br>
-        it shows I have a chance to be yours .. one day , <br>
-        and I feel incredibly lucky to have you in my life. <br><br>
-        You are my peace, my joy and my favorite person. <br><br>
-        <b>I love you endlessly ❤️,oh may be i know what you write in secret message for me - Manish</b><br><br>
-        <button id="closeLetterBtn" style="margin-top:20px; padding:10px 25px; background:#ff3366; color:white; border:none; border-radius:16px; font-size:22px; font-family:'Dancing Script', cursive; cursor:pointer;">Close 💖</button>
-    `;
+   letter.innerHTML = `
+<h2>🎉 Thank You!</h2>
+
+<p>
+We truly appreciate your valuable feedback.
+Your opinion helps improve this application and create a better user experience.
+</p>
+
+<p>
+Thank you for taking the time to share your thoughts.
+</p>
+
+<button id="closeLetterBtn"
+style="
+margin-top:20px;
+padding:10px 25px;
+background:#ff3366;
+color:white;
+border:none;
+border-radius:16px;
+font-size:18px;
+cursor:pointer;">
+Close
+</button>
+`;
 
     modal.appendChild(letter);
     document.body.appendChild(modal);
